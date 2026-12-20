@@ -1,5 +1,5 @@
 "use strict";
-/* 넘버원 김포B 공비 - 안정성·API·캐시 최적화 20260716-52 */
+/* 넘버원 김포B 공비 - 안정성·API·캐시 최적화 20260716-61 */
 const APP_BOOT_STARTED_AT = performance.now();
 const API_URL = "https://script.google.com/macros/s/AKfycbyFbQUILKYrMZEfGl8tXPHThYEK1ncyU0JV36Dbfiqi5cdFRKY06PQUS4IwHDDLW8boIA/exec";
 const LOCATIONS_URL = "./locations.json";
@@ -9,7 +9,7 @@ const GATE_IMAGES = Object.freeze({
     "럭스B": { src: "./gate-images/럭스B.webp", label: "럭스B" },
     "루체뷰1": { src: "./gate-images/루체뷰1.webp", label: "루체뷰1" }
 });
-const APP_CONFIG = Object.freeze({ CACHE_KEY: "gimpoB_common_password_v6", CACHE_TIME_KEY: "gimpoB_common_password_cache_time_v6", CACHE_VERSION_KEY: "gimpoB_data_version_v2", LOCATION_CACHE_KEY: "gimpoB_locations_cache_v1", LOCATION_CACHE_TIME_KEY: "gimpoB_locations_cache_time_v1", THEME_KEY: "gimpoB_theme_v2", LAST_LOCATION_KEY: "gimpoB_last_location_v2", SAVE_QUEUE_KEY: "gimpoB_save_queue_v2", INSTALLED_APP_KEY: "gimpoB_app_installed_v1", ADMIN_TOKEN_KEY: "gimpoB_admin_token_v1", ADMIN_TOKEN_EXPIRES_KEY: "gimpoB_admin_token_expires_v1", ADMIN_CLIENT_ID_KEY: "gimpoB_admin_client_id_v1", ADMIN_DEVICE_VISIBLE_KEY: "gimpoB_admin_device_visible_v1", USAGE_CLIENT_ID_KEY: "gimpoB_usage_client_id_v1", HISTORY_CACHE_KEY: "gimpoB_change_history_cache_v1", HISTORY_CACHE_TIME_KEY: "gimpoB_change_history_cache_time_v1", PERFORMANCE_HISTORY_KEY: "gimpoB_performance_history_v1", VIEW_STATE_KEY: "gimpoB_view_state_v1", ACCEPTANCE_COUNTER_KEY: "gimpoB_acceptance_counter_v2", ACCEPTANCE_COUNTER_LEGACY_KEY: "gimpoB_acceptance_counter_v1", CACHE_MAX_AGE: 7 * 24 * 60 * 60 * 1000, LOCATION_REFRESH_INTERVAL: 24 * 60 * 60 * 1000, LOCATION_CACHE_MAX_AGE: 30 * 24 * 60 * 60 * 1000, LAST_LOCATION_MAX_AGE: 24 * 60 * 60 * 1000, DATA_CHECK_INTERVAL: 5 * 60 * 1000, CACHE_WRITE_DELAY: 120, GPS_BUTTON_COUNT: 4, GPS_RECALC_DISTANCE: 10, GPS_FAST_MAX_AGE: 5 * 60 * 1000, GPS_FAST_TIMEOUT: 1500, GPS_HIGH_TIMEOUT: 15000, GPS_META_REFRESH_INTERVAL: 15000, GPS_REFRESH_TIMEOUT: 10000, GPS_REFRESH_MIN_DISPLAY: 1000, GPS_HIGH_ACCURACY_TARGET: 60, VIEW_STATE_MAX_AGE: 12 * 60 * 60 * 1000, VIEW_STATE_SAVE_DELAY: 300, PERFORMANCE_HISTORY_LIMIT: 5, HISTORY_LIMIT: 100, HISTORY_CACHE_MAX_AGE: 10 * 60 * 1000, ADMIN_SESSION_MS: 30 * 60 * 1000, USAGE_HEARTBEAT_INTERVAL: 2 * 60 * 1000, USAGE_HEARTBEAT_MIN_GAP: 60 * 1000, RETRY_DELAYS: [2000, 5000, 10000, 30000, 60000, 120000, 300000] });
+const APP_CONFIG = Object.freeze({ CACHE_KEY: "gimpoB_common_password_v6", CACHE_TIME_KEY: "gimpoB_common_password_cache_time_v6", CACHE_VERSION_KEY: "gimpoB_data_version_v2", LOCATION_CACHE_KEY: "gimpoB_locations_cache_v1", LOCATION_CACHE_TIME_KEY: "gimpoB_locations_cache_time_v1", THEME_KEY: "gimpoB_theme_v2", LAST_LOCATION_KEY: "gimpoB_last_location_v2", SAVE_QUEUE_KEY: "gimpoB_save_queue_v2", INSTALLED_APP_KEY: "gimpoB_app_installed_v1", ADMIN_TOKEN_KEY: "gimpoB_admin_token_v1", ADMIN_TOKEN_EXPIRES_KEY: "gimpoB_admin_token_expires_v1", ADMIN_CLIENT_ID_KEY: "gimpoB_admin_client_id_v1", ADMIN_DEVICE_VISIBLE_KEY: "gimpoB_admin_device_visible_v1", USAGE_CLIENT_ID_KEY: "gimpoB_usage_client_id_v1", HISTORY_CACHE_KEY: "gimpoB_change_history_cache_v1", HISTORY_CACHE_TIME_KEY: "gimpoB_change_history_cache_time_v1", PERFORMANCE_HISTORY_KEY: "gimpoB_performance_history_v1", VIEW_STATE_KEY: "gimpoB_view_state_v1", ACCEPTANCE_COUNTER_KEY: "gimpoB_acceptance_counter_v2", ACCEPTANCE_COUNTER_LEGACY_KEY: "gimpoB_acceptance_counter_v1", CACHE_MAX_AGE: 7 * 24 * 60 * 60 * 1000, LOCATION_REFRESH_INTERVAL: 24 * 60 * 60 * 1000, LOCATION_CACHE_MAX_AGE: 30 * 24 * 60 * 60 * 1000, LAST_LOCATION_MAX_AGE: 24 * 60 * 60 * 1000, DATA_CHECK_INTERVAL: 5 * 60 * 1000, CACHE_WRITE_DELAY: 120, GPS_BUTTON_COUNT: 4, GPS_RECALC_DISTANCE: 10, GPS_FAST_MAX_AGE: 5 * 60 * 1000, GPS_FAST_TIMEOUT: 10000, GPS_HIGH_TIMEOUT: 30000, GPS_META_REFRESH_INTERVAL: 15000, GPS_REFRESH_TIMEOUT: 10000, GPS_REFRESH_MIN_DISPLAY: 1000, GPS_HIGH_ACCURACY_TARGET: 60, VIEW_STATE_MAX_AGE: 12 * 60 * 60 * 1000, VIEW_STATE_SAVE_DELAY: 300, PERFORMANCE_HISTORY_LIMIT: 5, HISTORY_LIMIT: 100, HISTORY_CACHE_MAX_AGE: 10 * 60 * 1000, ADMIN_SESSION_MS: 30 * 60 * 1000, USAGE_HEARTBEAT_INTERVAL: 2 * 60 * 1000, USAGE_HEARTBEAT_MIN_GAP: 60 * 1000, RETRY_DELAYS: [2000, 5000, 10000, 30000, 60000, 120000, 300000] });
 const PERFORMANCE_RULES = Object.freeze({
     cacheLoad: { label: "캐시 데이터 로딩", category: "기기 처리", good: 250, warning: 600 },
     indexBuild: { label: "탐색 인덱스 생성", category: "기기 처리", good: 200, warning: 500 },
@@ -21,7 +21,7 @@ const PERFORMANCE_RULES = Object.freeze({
     dataSync: { label: "전체 데이터 동기화", category: "서버 통신", good: 5000, warning: 10000 }
 });
 const elements = {
-    headerArea: document.querySelector(".header-area"), appTitle: document.getElementById("appTitle"), titleMain: document.getElementById("titleMain"), titleSub: document.getElementById("titleSub"), themeToggle: document.getElementById("themeToggle"), homeDataUpdateSlot: document.getElementById("homeDataUpdateSlot"), homeDataUpdateBtn: document.getElementById("homeDataUpdateBtn"), installAppBtn: document.getElementById("installAppBtn"), homeSupportSection: document.getElementById("homeSupportSection"), homeBottomActions: document.getElementById("homeBottomActions"), acceptanceCounter: document.getElementById("acceptanceCounter"), acceptanceAcceptedValue: document.getElementById("acceptanceAcceptedValue"), acceptanceRejectedValue: document.getElementById("acceptanceRejectedValue"), acceptanceDailyRateValue: document.getElementById("acceptanceDailyRateValue"), acceptanceWeeklyRateValue: document.getElementById("acceptanceWeeklyRateValue"), acceptanceWeeklyRateCard: document.getElementById("acceptanceWeeklyRateCard"), acceptanceDailyRateCard: document.getElementById("acceptanceDailyRateCard"), acceptanceWeeklyMinimumCard: document.getElementById("acceptanceWeeklyMinimumCard"), acceptanceDailyMinimumCard: document.getElementById("acceptanceDailyMinimumCard"), acceptanceWeeklyMinimumValue: document.getElementById("acceptanceWeeklyMinimumValue"), acceptanceDailyMinimumValue: document.getElementById("acceptanceDailyMinimumValue"), acceptanceRejectAvailableDaily: document.getElementById("acceptanceRejectAvailableDaily"), acceptanceRejectAvailableWeekly: document.getElementById("acceptanceRejectAvailableWeekly"), acceptanceAcceptAdd: document.getElementById("acceptanceAcceptAdd"), acceptanceAcceptSubtract: document.getElementById("acceptanceAcceptSubtract"), acceptanceRejectAdd: document.getElementById("acceptanceRejectAdd"), acceptanceRejectSubtract: document.getElementById("acceptanceRejectSubtract"), acceptanceWeeklySaveBtn: document.getElementById("acceptanceWeeklySaveBtn"), acceptanceWeeklyHistoryBtn: document.getElementById("acceptanceWeeklyHistoryBtn"), acceptanceWeeklyHistory: document.getElementById("acceptanceWeeklyHistory"), acceptanceWeeklyHistoryList: document.getElementById("acceptanceWeeklyHistoryList"), acceptanceWeeklyCloseBtn: document.getElementById("acceptanceWeeklyCloseBtn"), acceptanceResetBtn: document.getElementById("acceptanceResetBtn"), numberOneOpenBtn: document.getElementById("numberOneOpenBtn"), adminBtn: document.getElementById("adminBtn"), adminPerformanceAlertBadge: document.getElementById("adminPerformanceAlertBadge"), adminPinModal: document.getElementById("adminPinModal"), adminPinInput: document.getElementById("adminPinInput"), adminPinError: document.getElementById("adminPinError"), adminPinSubmitBtn: document.getElementById("adminPinSubmitBtn"), adminPinCancelBtn: document.getElementById("adminPinCancelBtn"), historyBtn: document.getElementById("historyBtn"), navContainer: document.getElementById("navContainer"), viewContextBar: document.getElementById("viewContextBar"), compactGpsSection: document.getElementById("compactGpsSection"), compactGpsButtons: document.getElementById("compactGpsButtons"), compactGpsRefreshBtn: document.getElementById("compactGpsRefreshBtn"), backBtn: document.getElementById("backBtn"), homeBtn: document.getElementById("homeBtn"), gpsSection: document.getElementById("gpsSection"), gpsStatusBadge: document.getElementById("gpsStatusBadge"), gpsRefreshBtn: document.getElementById("gpsRefreshBtn"), gpsLocationMeta: document.getElementById("gpsLocationMeta"), dataSyncStatus: document.getElementById("dataSyncStatus"), gpsButtons: document.getElementById("gpsButtons"), commonPwdStandalone: document.getElementById("commonPwdStandalone"), stepContainer: document.getElementById("stepContainer"), buttonGrid: document.getElementById("buttonGrid"), cardList: document.getElementById("cardList"), commonSaveBtn: document.getElementById("commonSaveBtn"), commonDeleteBtn: document.getElementById("commonDeleteBtn"), addPwdSubmitBtn: document.getElementById("addPwdSubmitBtn"), commonEditorModal: document.getElementById("commonEditorModal"), commonModalAptLabel: document.getElementById("commonModalAptLabel"), formCommonPwdValue: document.getElementById("formCommonPwdValue"), addPwdModal: document.getElementById("addPwdModal"), addPwdModalTitle: document.getElementById("addPwdModalTitle"), addPwdRowId: document.getElementById("addPwdRowId"), addPwdInfo: document.getElementById("addPwdInfo"), addPwdFormatStatus: document.getElementById("addPwdFormatStatus"), addPwdSmartFields: document.getElementById("addPwdSmartFields"), addPwdRoomValue: document.getElementById("addPwdRoomValue"), addPwdCodeValue: document.getElementById("addPwdCodeValue"), addPwdFormatSample: document.getElementById("addPwdFormatSample"), addPwdPreview: document.getElementById("addPwdPreview"), addPwdDirectGroup: document.getElementById("addPwdDirectGroup"), addPwdValue: document.getElementById("addPwdValue"), addPwdModeToggle: document.getElementById("addPwdModeToggle"), deletePwdModal: document.getElementById("deletePwdModal"), deletePwdModalTitle: document.getElementById("deletePwdModalTitle"), deletePwdRowId: document.getElementById("deletePwdRowId"), deletePwdInfo: document.getElementById("deletePwdInfo"), deletePwdButtons: document.getElementById("deletePwdButtons"), selectedPwdOriginal: document.getElementById("selectedPwdOriginal"), passwordEditPanel: document.getElementById("passwordEditPanel"), editPwdValue: document.getElementById("editPwdValue"), updateSelectedPwdBtn: document.getElementById("updateSelectedPwdBtn"), deleteSelectedPwdBtn: document.getElementById("deleteSelectedPwdBtn"), historyModal: document.getElementById("historyModal"), historyRefreshBtn: document.getElementById("historyRefreshBtn"), historyStatus: document.getElementById("historyStatus"), historyList: document.getElementById("historyList"), adminModal: document.getElementById("adminModal"), adminModalTitle: document.getElementById("adminModalTitle"), adminMenuBackBtn: document.getElementById("adminMenuBackBtn"), adminMenu: document.getElementById("adminMenu"), adminRefreshBtn: document.getElementById("adminRefreshBtn"), adminStatus: document.getElementById("adminStatus"), adminContent: document.getElementById("adminContent"), adminPerformancePanel: document.getElementById("adminPerformancePanel"), adminDataQualityPanel: document.getElementById("adminDataQualityPanel"), adminDiagnosticsPanel: document.getElementById("adminDiagnosticsPanel"), adminBackupPanel: document.getElementById("adminBackupPanel"), adminCurrentTab: document.getElementById("adminCurrentTab"), adminStatsTab: document.getElementById("adminStatsTab"), adminCurrentPanel: document.getElementById("adminCurrentPanel"), adminStatsPanel: document.getElementById("adminStatsPanel"), adminStatsCheckedAt: document.getElementById("adminStatsCheckedAt"), adminStatsMetrics: document.getElementById("adminStatsMetrics"), adminRegionStats: document.getElementById("adminRegionStats"), adminChangeTypeStats: document.getElementById("adminChangeTypeStats"), adminTopApartments: document.getElementById("adminTopApartments"), adminAppInfoStats: document.getElementById("adminAppInfoStats"), adminMetrics: document.getElementById("adminMetrics"), adminPerformanceStatus: document.getElementById("adminPerformanceStatus"), adminPerformanceList: document.getElementById("adminPerformanceList"), adminGpsWarning: document.getElementById("adminGpsWarning"), adminDataQualityStatus: document.getElementById("adminDataQualityStatus"), adminDataQualityList: document.getElementById("adminDataQualityList"), sortPasswordsBtn: document.getElementById("sortPasswordsBtn"), deduplicatePasswordsBtn: document.getElementById("deduplicatePasswordsBtn"), normalizeApartmentFormatsBtn: document.getElementById("normalizeApartmentFormatsBtn"), createBackupBtn: document.getElementById("createBackupBtn"), autoBackupStatus: document.getElementById("autoBackupStatus"), autoBackupWarning: document.getElementById("autoBackupWarning"), setupAutoBackupBtn: document.getElementById("setupAutoBackupBtn"), backupList: document.getElementById("backupList"), toast: document.getElementById("toast")
+    headerArea: document.querySelector(".header-area"), appTitle: document.getElementById("appTitle"), titleMain: document.getElementById("titleMain"), titleSub: document.getElementById("titleSub"), themeToggle: document.getElementById("themeToggle"), homeDataUpdateSlot: document.getElementById("homeDataUpdateSlot"), homeDataUpdateBtn: document.getElementById("homeDataUpdateBtn"), installAppBtn: document.getElementById("installAppBtn"), homeSupportSection: document.getElementById("homeSupportSection"), homeBottomActions: document.getElementById("homeBottomActions"), acceptanceCounter: document.getElementById("acceptanceCounter"), acceptanceAcceptedValue: document.getElementById("acceptanceAcceptedValue"), acceptanceRejectedValue: document.getElementById("acceptanceRejectedValue"), acceptanceDailyRateValue: document.getElementById("acceptanceDailyRateValue"), acceptanceWeeklyRateValue: document.getElementById("acceptanceWeeklyRateValue"), acceptanceWeeklyRateCard: document.getElementById("acceptanceWeeklyRateCard"), acceptanceDailyRateCard: document.getElementById("acceptanceDailyRateCard"), acceptanceWeeklyMinimumCard: document.getElementById("acceptanceWeeklyMinimumCard"), acceptanceDailyMinimumCard: document.getElementById("acceptanceDailyMinimumCard"), acceptanceWeeklyMinimumValue: document.getElementById("acceptanceWeeklyMinimumValue"), acceptanceDailyMinimumValue: document.getElementById("acceptanceDailyMinimumValue"), acceptanceRejectAvailableDaily: document.getElementById("acceptanceRejectAvailableDaily"), acceptanceRejectAvailableWeekly: document.getElementById("acceptanceRejectAvailableWeekly"), acceptanceAcceptAdd: document.getElementById("acceptanceAcceptAdd"), acceptanceAcceptSubtract: document.getElementById("acceptanceAcceptSubtract"), acceptanceRejectAdd: document.getElementById("acceptanceRejectAdd"), acceptanceRejectSubtract: document.getElementById("acceptanceRejectSubtract"), acceptanceWeeklySaveBtn: document.getElementById("acceptanceWeeklySaveBtn"), acceptanceWeeklyHistoryBtn: document.getElementById("acceptanceWeeklyHistoryBtn"), acceptanceWeeklyHistory: document.getElementById("acceptanceWeeklyHistory"), acceptanceWeeklyHistoryList: document.getElementById("acceptanceWeeklyHistoryList"), acceptanceWeeklyCloseBtn: document.getElementById("acceptanceWeeklyCloseBtn"), acceptanceResetBtn: document.getElementById("acceptanceResetBtn"), adminBtn: document.getElementById("adminBtn"), adminPerformanceAlertBadge: document.getElementById("adminPerformanceAlertBadge"), adminPinModal: document.getElementById("adminPinModal"), adminPinInput: document.getElementById("adminPinInput"), adminPinError: document.getElementById("adminPinError"), adminPinSubmitBtn: document.getElementById("adminPinSubmitBtn"), adminPinCancelBtn: document.getElementById("adminPinCancelBtn"), historyBtn: document.getElementById("historyBtn"), navContainer: document.getElementById("navContainer"), viewContextBar: document.getElementById("viewContextBar"), compactGpsSection: document.getElementById("compactGpsSection"), compactGpsButtons: document.getElementById("compactGpsButtons"), compactGpsRefreshBtn: document.getElementById("compactGpsRefreshBtn"), backBtn: document.getElementById("backBtn"), homeBtn: document.getElementById("homeBtn"), gpsSection: document.getElementById("gpsSection"), gpsStatusBadge: document.getElementById("gpsStatusBadge"), gpsRefreshBtn: document.getElementById("gpsRefreshBtn"), gpsLocationMeta: document.getElementById("gpsLocationMeta"), dataSyncStatus: document.getElementById("dataSyncStatus"), gpsButtons: document.getElementById("gpsButtons"), gpsSaveSection: document.getElementById("gpsSaveSection"), gpsSaveBtn: document.getElementById("gpsSaveBtn"), gpsSaveDeleteBtn: document.getElementById("gpsSaveDeleteBtn"), gpsSaveMeta: document.getElementById("gpsSaveMeta"), commonPwdStandalone: document.getElementById("commonPwdStandalone"), stepContainer: document.getElementById("stepContainer"), buttonGrid: document.getElementById("buttonGrid"), cardList: document.getElementById("cardList"), commonSaveBtn: document.getElementById("commonSaveBtn"), commonDeleteBtn: document.getElementById("commonDeleteBtn"), addPwdSubmitBtn: document.getElementById("addPwdSubmitBtn"), commonEditorModal: document.getElementById("commonEditorModal"), commonModalAptLabel: document.getElementById("commonModalAptLabel"), formCommonPwdValue: document.getElementById("formCommonPwdValue"), addPwdModal: document.getElementById("addPwdModal"), addPwdModalTitle: document.getElementById("addPwdModalTitle"), addPwdRowId: document.getElementById("addPwdRowId"), addPwdInfo: document.getElementById("addPwdInfo"), addPwdFormatStatus: document.getElementById("addPwdFormatStatus"), addPwdSmartFields: document.getElementById("addPwdSmartFields"), addPwdRoomValue: document.getElementById("addPwdRoomValue"), addPwdCodeValue: document.getElementById("addPwdCodeValue"), addPwdFormatSample: document.getElementById("addPwdFormatSample"), addPwdPreview: document.getElementById("addPwdPreview"), addPwdDirectGroup: document.getElementById("addPwdDirectGroup"), addPwdValue: document.getElementById("addPwdValue"), addPwdModeToggle: document.getElementById("addPwdModeToggle"), deletePwdModal: document.getElementById("deletePwdModal"), deletePwdModalTitle: document.getElementById("deletePwdModalTitle"), deletePwdRowId: document.getElementById("deletePwdRowId"), deletePwdInfo: document.getElementById("deletePwdInfo"), deletePwdButtons: document.getElementById("deletePwdButtons"), selectedPwdOriginal: document.getElementById("selectedPwdOriginal"), passwordEditPanel: document.getElementById("passwordEditPanel"), editPwdValue: document.getElementById("editPwdValue"), updateSelectedPwdBtn: document.getElementById("updateSelectedPwdBtn"), deleteSelectedPwdBtn: document.getElementById("deleteSelectedPwdBtn"), historyModal: document.getElementById("historyModal"), historyRefreshBtn: document.getElementById("historyRefreshBtn"), historyStatus: document.getElementById("historyStatus"), historyList: document.getElementById("historyList"), adminModal: document.getElementById("adminModal"), adminModalTitle: document.getElementById("adminModalTitle"), adminMenuBackBtn: document.getElementById("adminMenuBackBtn"), adminMenu: document.getElementById("adminMenu"), adminRefreshBtn: document.getElementById("adminRefreshBtn"), adminStatus: document.getElementById("adminStatus"), adminContent: document.getElementById("adminContent"), adminPerformancePanel: document.getElementById("adminPerformancePanel"), adminDataQualityPanel: document.getElementById("adminDataQualityPanel"), adminDiagnosticsPanel: document.getElementById("adminDiagnosticsPanel"), adminBackupPanel: document.getElementById("adminBackupPanel"), adminCurrentTab: document.getElementById("adminCurrentTab"), adminStatsTab: document.getElementById("adminStatsTab"), adminCurrentPanel: document.getElementById("adminCurrentPanel"), adminStatsPanel: document.getElementById("adminStatsPanel"), adminStatsCheckedAt: document.getElementById("adminStatsCheckedAt"), adminStatsMetrics: document.getElementById("adminStatsMetrics"), adminRegionStats: document.getElementById("adminRegionStats"), adminChangeTypeStats: document.getElementById("adminChangeTypeStats"), adminTopApartments: document.getElementById("adminTopApartments"), adminAppInfoStats: document.getElementById("adminAppInfoStats"), adminMetrics: document.getElementById("adminMetrics"), adminPerformanceStatus: document.getElementById("adminPerformanceStatus"), adminPerformanceList: document.getElementById("adminPerformanceList"), adminGpsWarning: document.getElementById("adminGpsWarning"), adminDataQualityStatus: document.getElementById("adminDataQualityStatus"), adminDataQualityList: document.getElementById("adminDataQualityList"), sortPasswordsBtn: document.getElementById("sortPasswordsBtn"), deduplicatePasswordsBtn: document.getElementById("deduplicatePasswordsBtn"), normalizeApartmentFormatsBtn: document.getElementById("normalizeApartmentFormatsBtn"), createBackupBtn: document.getElementById("createBackupBtn"), autoBackupStatus: document.getElementById("autoBackupStatus"), autoBackupWarning: document.getElementById("autoBackupWarning"), setupAutoBackupBtn: document.getElementById("setupAutoBackupBtn"), backupList: document.getElementById("backupList"), toast: document.getElementById("toast")
 };
 const state = {
     records: [], indexes: createEmptyIndexes(), dataVersion: "", lastDataCheckAt: 0, lastSuccessfulSyncAt: 0, dataSyncState: "checking", locationMap: new Map(), locationsLoaded: false, locationsError: false, locationsRawText: "", locationCacheSavedAt: 0, dataGeneration: 0, selectedRegion: "", selectedApartment: "", selectedDong: "", view: "regions", history: [], loading: true, networkLoading: false, currentCommonEdit: null, currentLocation: null,
@@ -653,7 +653,7 @@ function updateHomeDataStatusCard() {
     const button = elements.homeDataUpdateBtn;
     if (!slot || !button) return;
 
-    const isHome = state.view === "regions" && !document.body.classList.contains("number-one-screen-active");
+    const isHome = state.view === "regions";
     const count = Array.isArray(state.records) ? state.records.length : 0;
     const status = cleanText(state.dataSyncState) || "checking";
     const integrity = typeof loadDataIntegrityResult === "function" ? loadDataIntegrityResult() : null;
@@ -851,7 +851,7 @@ function loadCachedLocations() {
         const savedTime = Number(localStorage.getItem(APP_CONFIG.LOCATION_CACHE_TIME_KEY));
         if (!rawText) return false;
         const rawLocations = JSON.parse(rawText);
-        state.locationMap = normalizeLocationData(rawLocations);
+        state.locationMap = normalizeLocationData(rawLocations); mergeCustomLocations();
         if (state.locationMap.size === 0) return false;
         state.locationsRawText = rawText;
         state.locationCacheSavedAt = Number.isFinite(savedTime) ? savedTime : 0;
@@ -895,7 +895,7 @@ async function loadLocations(force = false) {
         const locationMap = normalizeLocationData(rawLocations);
         if (locationMap.size === 0) throw new Error("사용 가능한 GPS 좌표가 없습니다.");
         const fetchedAt = Date.now();
-        state.locationMap = locationMap;
+        state.locationMap = locationMap; mergeCustomLocations();
         state.locationsRawText = rawText;
         state.locationCacheSavedAt = fetchedAt;
         state.locationsLoaded = true;
@@ -1425,11 +1425,9 @@ function updateHeaderAndNavigation() {
     if (elements.homeSupportSection) elements.homeSupportSection.hidden = !isHome;
     if (elements.homeBottomActions) elements.homeBottomActions.hidden = !isHome;
     if (elements.acceptanceCounter) elements.acceptanceCounter.hidden = !isHome;
-    if (elements.numberOneOpenBtn) elements.numberOneOpenBtn.hidden = !isHome;
     if (elements.historyBtn) elements.historyBtn.hidden = !isHome;
     updateAdminButtonVisibility();
-    const numberOneSection = document.getElementById("numberOneSection");
-    if (numberOneSection) numberOneSection.hidden = !document.body.classList.contains("number-one-screen-active");
+    updateGpsSaveSection();
     updateHomeDataStatusCard();
     syncGpsWatch();
 }
@@ -1986,8 +1984,7 @@ function markAdminDeviceUnlocked() {
 function updateAdminButtonVisibility() {
     if (!elements.adminBtn) return;
     const isHome = state.view === "regions";
-    const numberOneOpen = document.body.classList.contains("number-one-screen-active");
-    elements.adminBtn.hidden = !isHome || numberOneOpen || !isAdminDeviceUnlocked();
+    elements.adminBtn.hidden = !isHome || !isAdminDeviceUnlocked();
 }
 function initializeAdminSecretGesture() {
     const target = elements.titleMain || elements.appTitle;
@@ -1996,7 +1993,6 @@ function initializeAdminSecretGesture() {
     let triggered = false;
     const cancel = () => { window.clearTimeout(timer); timer = 0; };
     const start = event => {
-        if (document.body.classList.contains("number-one-screen-active")) return;
         triggered = false;
         cancel();
         timer = window.setTimeout(() => {
@@ -3218,8 +3214,95 @@ function normalizeNumericText(value) {
     const normalized = cleanText(value).replace(/^0+(?=\d)/u, "");
     return normalized || "0";
 }
+
+/* ========================= 아파트 GPS 좌표 현장 저장 ========================= */
+const CUSTOM_LOCATIONS_KEY = "gimpoB_custom_locations_v1";
+function loadCustomLocations() {
+    try {
+        const parsed = JSON.parse(localStorage.getItem(CUSTOM_LOCATIONS_KEY) || "{}");
+        return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    } catch (error) { return {}; }
+}
+function saveCustomLocations(data) {
+    try { localStorage.setItem(CUSTOM_LOCATIONS_KEY, JSON.stringify(data)); } catch (error) { console.warn("좌표 저장 실패:", error); }
+}
+function mergeCustomLocations() {
+    const custom = loadCustomLocations();
+    for (const [name, list] of Object.entries(custom)) {
+        if (!Array.isArray(list)) continue;
+        const key = normalizeGpsName(name);
+        if (!key) continue;
+        const coordinates = list.map(item => ({ latitude: Number(item?.lat), longitude: Number(item?.lon) })).filter(item => isValidCoordinate(item.latitude, item.longitude));
+        if (!coordinates.length) continue;
+        if (state.locationMap.has(key)) state.locationMap.get(key).coordinates.push(...coordinates);
+        else state.locationMap.set(key, { sourceName: name, coordinates });
+    }
+}
+function initializeGpsSave() {
+    if (elements.gpsSaveBtn) elements.gpsSaveBtn.addEventListener("click", saveCurrentLocationForApartment);
+    if (elements.gpsSaveDeleteBtn) elements.gpsSaveDeleteBtn.addEventListener("click", deleteCustomLocationForApartment);
+}
+function updateGpsSaveSection() {
+    if (!elements.gpsSaveSection) return;
+    const apartment = cleanText(state.selectedApartment);
+    const show = Boolean(apartment) && ["dongs", "cards"].includes(state.view) && !isOfficeApartmentCategory(apartment);
+    elements.gpsSaveSection.hidden = !show;
+    if (!show) return;
+    const custom = loadCustomLocations();
+    const saved = Array.isArray(custom[apartment]) ? custom[apartment] : [];
+    const hasServerCoords = state.locationMap.has(normalizeGpsName(apartment));
+    const dongLabel = state.view === "cards" && cleanText(state.selectedDong) && cleanText(state.selectedDong) !== "전체" ? ` ${formatDongLabel(state.selectedDong)}` : "";
+    if (elements.gpsSaveBtn) elements.gpsSaveBtn.textContent = `📍 현재 위치를 ${apartment}${dongLabel} 좌표로 저장`;
+    if (elements.gpsSaveDeleteBtn) elements.gpsSaveDeleteBtn.hidden = saved.length === 0;
+    if (elements.gpsSaveMeta) {
+        const savedDongs = [...new Set(saved.map(item => cleanText(item.dong)).filter(Boolean))];
+        elements.gpsSaveMeta.textContent = saved.length
+            ? `이 폰에 저장한 좌표 ${saved.length}개${savedDongs.length ? ` (${savedDongs.map(formatDongLabel).join(", ")})` : ""} · 근처 표시 적용 중`
+            : hasServerCoords ? "기본 좌표가 있는 아파트야. 여기서 저장하면 좌표가 추가돼." : "아직 좌표가 없는 아파트야. 현장에서 저장하면 근처 표시에 나와.";
+    }
+}
+function saveCurrentLocationForApartment() {
+    const apartment = cleanText(state.selectedApartment);
+    if (!apartment || !("geolocation" in navigator)) return;
+    if (elements.gpsSaveBtn) { elements.gpsSaveBtn.disabled = true; elements.gpsSaveBtn.textContent = "📡 GPS 잡는 중…"; }
+    navigator.geolocation.getCurrentPosition(position => {
+        const lat = Number(position.coords.latitude);
+        const lon = Number(position.coords.longitude);
+        const accuracy = Number(position.coords.accuracy);
+        if (elements.gpsSaveBtn) elements.gpsSaveBtn.disabled = false;
+        if (!isValidCoordinate(lat, lon)) { showToast("위치를 못 잡았어. 다시 눌러줘."); updateGpsSaveSection(); return; }
+        const custom = loadCustomLocations();
+        const list = Array.isArray(custom[apartment]) ? custom[apartment] : [];
+        const duplicate = list.some(item => calculateDistanceMeters(Number(item.lat), Number(item.lon), lat, lon) < 15);
+        const dong = state.view === "cards" && cleanText(state.selectedDong) !== "전체" ? cleanText(state.selectedDong) : "";
+        if (!duplicate) list.push({ lat: Math.round(lat * 1e6) / 1e6, lon: Math.round(lon * 1e6) / 1e6, dong });
+        custom[apartment] = list;
+        saveCustomLocations(custom);
+        mergeCustomLocations();
+        rebuildGpsCandidateIndex();
+        renderGpsButtons();
+        updateGpsSaveSection();
+        const dongText = state.view === "cards" && cleanText(state.selectedDong) && cleanText(state.selectedDong) !== "전체" ? ` ${formatDongLabel(state.selectedDong)}` : "";
+        showToast(duplicate ? "이미 근처 좌표가 저장돼 있어." : `✅ ${apartment}${dongText} 좌표 저장 완료${Number.isFinite(accuracy) ? ` (오차 ${Math.round(accuracy)}m)` : ""}`);
+    }, error => {
+        if (elements.gpsSaveBtn) elements.gpsSaveBtn.disabled = false;
+        updateGpsSaveSection();
+        showToast("GPS를 못 잡았어. 하늘이 보이는 곳에서 다시 눌러줘.");
+    }, { enableHighAccuracy: true, timeout: 30000, maximumAge: 0 });
+}
+function deleteCustomLocationForApartment() {
+    const apartment = cleanText(state.selectedApartment);
+    if (!apartment) return;
+    const custom = loadCustomLocations();
+    delete custom[apartment];
+    saveCustomLocations(custom);
+    showToast(`${apartment} 저장 좌표를 지웠어. 앱을 다시 열면 반영돼.`);
+    updateGpsSaveSection();
+}
+
 /* ========================= GPS ========================= */
 function initializeGpsEvents() {
+    initializeGpsSave();
     if (elements.gpsRefreshBtn) elements.gpsRefreshBtn.addEventListener("click", requestManualGpsRefresh);
     if (elements.compactGpsRefreshBtn) elements.compactGpsRefreshBtn.addEventListener("click", requestManualGpsRefresh);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) scheduleGpsResumeRefresh(); });
@@ -3299,13 +3382,6 @@ function startGps(options = {}) {
     if (!state.firstDeviceGpsRecorded) state.gpsFirstRequestStartedAt = gpsRequestStartedAt;
     if (!state.highAccuracyGpsRecorded) state.gpsHighRequestStartedAt = gpsRequestStartedAt;
     updateGpsStatus(state.currentLocation ? "🟡 위치 갱신 중" : "📡 위치 확인 중", "loading");
-    if (useFastPosition) {
-        navigator.geolocation.getCurrentPosition(
-            position => handleGpsSuccess(position, { generation, source: "fast" }),
-            error => handleGpsFastError(error, generation),
-            { enableHighAccuracy: false, timeout: APP_CONFIG.GPS_FAST_TIMEOUT, maximumAge: APP_CONFIG.GPS_FAST_MAX_AGE }
-        );
-    }
     navigator.geolocation.getCurrentPosition(
         position => handleGpsSuccess(position, { generation, source: "high" }),
         error => handleGpsInitialError(error, generation),
@@ -3433,6 +3509,11 @@ function formatLocationAge(milliseconds) {
     return `${Math.floor(milliseconds / (60 * 60 * 1000))}시간 전`;
 }
 function invalidateGpsCache() { state.gpsNearbyCache = []; state.gpsCacheLocation = null; state.gpsCacheGeneration = -1; }
+function getGpsButtonCount() {
+    const accuracy = Number(state.currentLocation?.accuracy);
+    const age = Date.now() - (Number(state.currentLocation?.timestamp) || 0);
+    return (!Number.isFinite(accuracy) || accuracy > 120 || age > 5 * 60 * 1000) ? 8 : APP_CONFIG.GPS_BUTTON_COUNT;
+}
 function renderGpsButtons() {
     let placeholderText = "";
     let nearbyApartments = [];
@@ -3441,7 +3522,7 @@ function renderGpsButtons() {
     else if (!state.locationsLoaded) placeholderText = "좌표 확인 중";
     else if (state.locationsError || state.locationMap.size === 0) placeholderText = "좌표 오류";
     else {
-        nearbyApartments = getNearbyApartments(state.currentLocation.latitude, state.currentLocation.longitude, APP_CONFIG.GPS_BUTTON_COUNT);
+        nearbyApartments = getNearbyApartments(state.currentLocation.latitude, state.currentLocation.longitude, getGpsButtonCount());
         if (nearbyApartments.length === 0) placeholderText = "이름 매칭 없음";
     }
     if (placeholderText) {
@@ -3450,7 +3531,7 @@ function renderGpsButtons() {
         state.gpsLastListSignature = "";
         state.gpsButtonItems = [];
         elements.gpsButtons.replaceChildren();
-        for (let index = 0; index < APP_CONFIG.GPS_BUTTON_COUNT; index += 1) elements.gpsButtons.appendChild(createGpsPlaceholderButton(placeholderText));
+        for (let index = 0; index < getGpsButtonCount(); index += 1) elements.gpsButtons.appendChild(createGpsPlaceholderButton(placeholderText));
         renderCompactGpsButtons();
         return;
     }
@@ -3465,7 +3546,7 @@ function renderGpsButtons() {
     state.gpsButtonItems = nearbyApartments.slice();
     elements.gpsButtons.replaceChildren();
     for (const item of nearbyApartments) elements.gpsButtons.appendChild(createGpsPlaceButton(item));
-    while (elements.gpsButtons.children.length < APP_CONFIG.GPS_BUTTON_COUNT) elements.gpsButtons.appendChild(createGpsPlaceholderButton(""));
+    while (elements.gpsButtons.children.length < getGpsButtonCount()) elements.gpsButtons.appendChild(createGpsPlaceholderButton(""));
     renderCompactGpsButtons();
 }
 function renderCompactGpsButtons() {
@@ -3479,11 +3560,11 @@ function renderCompactGpsButtons() {
     else if (!state.locationsLoaded) placeholder = "좌표 확인 중";
     else if (state.locationsError || state.locationMap.size === 0) placeholder = "좌표 오류";
     else {
-        items = getNearbyApartments(state.currentLocation.latitude, state.currentLocation.longitude, APP_CONFIG.GPS_BUTTON_COUNT);
+        items = getNearbyApartments(state.currentLocation.latitude, state.currentLocation.longitude, getGpsButtonCount());
         if (!items.length) placeholder = "근처 정보 없음";
     }
     if (placeholder) {
-        for (let index = 0; index < APP_CONFIG.GPS_BUTTON_COUNT; index += 1) {
+        for (let index = 0; index < getGpsButtonCount(); index += 1) {
             const button = document.createElement("button");
             button.type = "button";
             button.className = "compact-gps-btn";
@@ -3508,7 +3589,7 @@ function renderCompactGpsButtons() {
         button.addEventListener("click", () => openApartmentFromGps(item));
         container.appendChild(button);
     }
-    while (container.children.length < APP_CONFIG.GPS_BUTTON_COUNT) {
+    while (container.children.length < getGpsButtonCount()) {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "compact-gps-btn";
@@ -4650,7 +4731,7 @@ const DIAGNOSTIC_CACHE_NAMES = Object.freeze({
 });
 
 const DIAGNOSTIC_APP_SHELL = Object.freeze([
-    "./", "./index.html", "./style.css?v=20260716-52", "./number-one.css?v=20260716-52", "./script.js?v=20260716-52", "./number-one.js?v=20260716-52", "./manifest.json",
+    "./", "./index.html", "./style.css?v=20260716-61", "./script.js?v=20260716-61", "./manifest.json",
     "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png"
 ]);
 const DIAGNOSTIC_GATE_IMAGES = Object.freeze([
@@ -4833,7 +4914,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 /* ========================= 성능 판정 현실화 v24 ========================= */
-const FINAL_BUILD_INFO = Object.freeze({ fileVersion: "20260716-52", serviceWorkerVersion: "v77" });
+const FINAL_BUILD_INFO = Object.freeze({ fileVersion: "20260716-61", serviceWorkerVersion: "v86" });
 const SAFE_MODE_BUILD_KEY = "gimpoB_safe_mode_build_v1";
 (function clearStaleSafeModeAfterBuildUpdate() {
     try {
@@ -5214,8 +5295,8 @@ collectDiagnostics = async function collectDiagnosticsV23() {
 
 /* ========================= v25 전체 UI 정합성 최적화 ========================= */
 const V25_UI_CONFIG = Object.freeze({
-    fileVersion: "20260716-52",
-    serviceWorkerVersion: "v77",
+    fileVersion: "20260716-61",
+    serviceWorkerVersion: "v86",
     statusTimestampMaxAge: 10 * 60 * 1000,
     minimumBusyMs: 450
 });
@@ -5513,7 +5594,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateAdminMenuIssueIndicators();
 }, { once:true });
 
-/* ========================= 관리자·수정기록 지연 로딩 v20260716-52 ========================= */
+/* ========================= 관리자·수정기록 지연 로딩 v20260716-61 ========================= */
 const ADMIN_LAZY_CACHE_KEY_V49 = "gimpoB_admin_lazy_cache_v1";
 const ADMIN_LAZY_CACHE_MAX_AGE_V49 = 5 * 60 * 1000;
 const HISTORY_INITIAL_RENDER_COUNT_V49 = 30;

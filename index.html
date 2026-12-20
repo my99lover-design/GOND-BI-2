@@ -8,11 +8,11 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="김포B 공비">
     <title>🔑 넘버원 김포B 공비</title>
+    <link rel="preconnect" href="https://script.google.com" crossorigin>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-180.png">
-    <link rel="stylesheet" href="style.css?v=20260716-52">
-    <link rel="stylesheet" href="number-one.css?v=20260716-52">
+    <link rel="stylesheet" href="style.css?v=20260716-61">
 </head>
 <body>
 <div class="container">
@@ -27,91 +27,6 @@
 
     <button id="installAppBtn" class="install-app-btn" type="button" hidden>📲 앱 설치</button>
 
-    <section id="numberOneSection" class="number-one-section" hidden>
-        <div class="number-one-screen-topbar">
-            <button id="numberOneHomeBtn" class="number-one-home-btn" type="button">🏠 홈으로</button>
-            <div class="number-one-screen-heading">넘버원 전용</div>
-        </div>
-        <div class="number-one-shell">
-            <div id="numberOneLocked" class="number-one-locked">
-                <div class="number-one-locked-copy">
-                    <div class="number-one-locked-title">🏅 넘버원 전용 주간 수행</div>
-                    <div id="numberOneLockedSub" class="number-one-locked-sub">사용자ID 로그인 또는 신규 ID 발급</div>
-                </div>
-                <div>
-                    <button id="numberOneLoginBtn" class="number-one-auth-btn" type="button">로그인 / 신규 발급</button>
-                    <button id="numberOneRetryBtn" class="number-one-auth-btn" type="button" hidden>재연결</button>
-                </div>
-            </div>
-            <div id="numberOneApp" class="number-one-app" hidden>
-                <div class="number-one-header">
-                    <div>
-                        <div class="number-one-title">🏅 넘버원 전용</div>
-                        <div id="numberOneWeekRange" class="number-one-week-range">주간 정보 확인 중</div>
-                    </div>
-                    <div class="number-one-account-actions">
-                        <button id="numberOneUserCode" class="number-one-user-code" type="button">사용자ID</button>
-                        <button id="numberOneLogoutBtn" class="number-one-logout-btn" type="button">로그아웃</button>
-                    </div>
-                </div>
-                <div class="number-one-summary" aria-label="추가금 적용 현황">
-                    <div class="number-one-summary-item standard"><div class="number-one-summary-label">+1000원 적용</div><div class="number-one-summary-value"><span id="numberOneStandardCurrent">0</span>건</div></div>
-                    <div class="number-one-summary-item premium"><div class="number-one-summary-label">+1500원 적용</div><div class="number-one-summary-value"><span id="numberOnePremiumCurrent">0</span>건</div></div>
-                    <div class="number-one-summary-item bonus-item"><div class="number-one-summary-label">예상 추가금</div><div id="numberOneBonus" class="number-one-summary-value bonus">0원</div></div>
-                </div>
-                <div class="number-one-condition-status" aria-label="추가금 조건과 적용 현황">
-                    <div id="numberOneCondition150" class="number-one-condition-line number-one-condition-line-first">
-                        <span id="numberOneStartPart" class="number-one-condition-part condition-unmet">
-                            <span class="number-one-condition-label">+1000원 조건</span>
-                            <span class="number-one-condition-value">(<b id="numberOneStartCurrent">0</b>/131건)</span>
-                        </span>
-                        <span id="numberOnePremiumConditionPart" class="number-one-condition-part condition-unmet">
-                            <span class="number-one-condition-label">+1500원 조건</span>
-                            <span class="number-one-condition-value">(<b id="numberOnePremiumConditionCurrent">0</b>/250건)</span>
-                        </span>
-                        <span id="numberOnePeakPart" class="number-one-condition-part condition-unmet">
-                            <span class="number-one-condition-label">09~17시 조건</span>
-                            <span class="number-one-condition-value">(<b id="numberOnePeakCurrent">0</b>/100건)</span>
-                        </span>
-                    </div>
-                    <div id="numberOneConditionPeak" class="number-one-condition-line number-one-condition-line-second number-one-condition-legend-line">
-                        <span class="number-one-condition-part number-one-condition-legend" aria-label="조건 색상 안내">
-                            <span class="number-one-condition-legend-item unmet"><i aria-hidden="true"></i>회색 : 조건미달</span>
-                            <span class="number-one-condition-legend-item near"><i aria-hidden="true"></i>주황 : 달성임박</span>
-                            <span class="number-one-condition-legend-item done"><i aria-hidden="true"></i>초록 : 달성</span>
-                        </span>
-                    </div>
-                </div>
-                <div id="numberOneInputCard" class="number-one-input-card">
-                    <div class="number-one-input-head">
-                        <div id="numberOneInputTitle" class="number-one-input-title">오늘 수행</div>
-                        <div id="numberOneDayStatus" class="number-one-day-status">미입력</div>
-                    </div>
-                    <div class="number-one-input-grid">
-                        <div class="number-one-field"><label for="numberOneSix09Input">06~09시</label><input id="numberOneSix09Input" type="number" inputmode="numeric" min="0" max="999" placeholder="입력"></div>
-                        <div class="number-one-field"><label for="numberOneTen17Input">09~17시</label><input id="numberOneTen17Input" type="number" inputmode="numeric" min="0" max="999" placeholder="입력"></div>
-                        <div class="number-one-field"><label for="numberOneSeventeen24Input">17~24시</label><input id="numberOneSeventeen24Input" type="number" inputmode="numeric" min="0" max="999" placeholder="입력"></div>
-                        <div class="number-one-field"><label for="numberOneTotalInput">총 건수</label><input id="numberOneTotalInput" type="number" inputmode="numeric" min="0" max="999" placeholder="입력"></div>
-                    </div>
-                    <div id="numberOneInputGuide" class="number-one-input-guide compact-order-guide">운행 기록 있을 때만 작성 · 시간대 공란은 0건 · 총 건수 입력</div>
-                    <div class="number-one-action-row">
-                        <button id="numberOneSaveBtn" class="number-one-save-btn" type="button">저장</button>
-                        <button id="numberOneDeleteBtn" class="number-one-delete-btn" type="button" disabled>입력기록 삭제</button>
-                    </div>
-                </div>
-                <button id="numberOneDetailsToggle" class="number-one-details-toggle" type="button">이번 주 기록 보기</button>
-                <div id="numberOneDetails" class="number-one-details" hidden></div>
-                <div id="numberOneSyncNote" class="number-one-sync-note"></div>
-                <section id="numberOnePreviousWeek" class="number-one-previous-week">
-                    <div class="number-one-previous-actions">
-                        <button id="numberOnePreviousToggle" class="number-one-details-toggle number-one-previous-toggle" type="button">직전주 기록 보기</button>
-                        <button id="numberOnePreviousEditBtn" class="number-one-previous-edit-btn" type="button" hidden>직전주 수정</button>
-                    </div>
-                    <div id="numberOnePreviousDetails" class="number-one-previous-details" hidden></div>
-                </section>
-            </div>
-        </div>
-    </section>
 
     <nav id="navContainer" class="nav-buttons-container" aria-label="화면 이동">
         <button id="backBtn" class="nav-btn nav-icon-btn" type="button" onclick="goBack()" aria-label="뒤로가기" title="뒤로가기">←</button>
@@ -142,12 +57,17 @@
         <div id="gpsButtons" class="gps-buttons"></div>
     </section>
 
+    <section id="gpsSaveSection" class="gps-save-section" hidden>
+        <button id="gpsSaveBtn" class="gps-save-btn" type="button">📍 현재 위치를 이 아파트 좌표로 저장</button>
+        <button id="gpsSaveDeleteBtn" class="gps-save-delete-btn" type="button" hidden>저장한 좌표 삭제</button>
+        <div id="gpsSaveMeta" class="gps-save-meta"></div>
+    </section>
+
     <section id="commonPwdStandalone" class="common-pwd-area"></section>
     <section id="stepContainer" class="step-container"><div id="buttonGrid" class="btn-grid">데이터를 불러오는 중... ⏳</div></section>
     <section id="cardList" class="card-list"></section>
     <section id="homeSupportSection" class="home-support-section" aria-label="보조 기능">
         <div id="homeBottomActions" class="admin-bottom-actions">
-            <button id="numberOneOpenBtn" class="number-one-open-btn" type="button">🏅 넘버원 전용</button>
             <button id="historyBtn" class="history-btn history-btn-bottom" type="button">🕘 수정기록</button>
             <button id="adminBtn" class="admin-btn" type="button" hidden>
                 <span class="admin-btn-label">🔒 관리자</span>
@@ -217,61 +137,6 @@
 </div>
 
 
-<div id="numberOneAuthModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="numberOneAuthModalTitle">
-    <div class="modal-content number-one-auth-modal-content">
-        <h3 id="numberOneAuthModalTitle">🏅 넘버원 전용 계정</h3>
-        <p class="number-one-auth-description">처음 접속한 기기는 관리자가 설정한 전용 비밀번호를 먼저 확인합니다.<br>계정 인증 완료 후에는 이 기기에서 바로 진입합니다.</p>
-
-        <div id="numberOneAccessGatePanel" class="number-one-access-gate-panel">
-            <div class="form-group">
-                <label for="numberOneAccessPin">전용 비밀번호 6자리</label>
-                <input id="numberOneAccessPin" class="number-one-pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="••••••">
-            </div>
-            <button id="numberOneAccessSubmitBtn" class="number-one-auth-submit" type="button">전용 비밀번호 확인</button>
-            <p class="number-one-gate-note">이 비밀번호를 통과해야 기존 사용자 로그인 또는 신규 ID 발급이 가능합니다.</p>
-        </div>
-
-        <div id="numberOneAuthTabs" class="number-one-auth-tabs" role="tablist" aria-label="계정 인증 방식" hidden>
-            <button id="numberOneAuthLoginTab" class="number-one-auth-tab active" type="button" role="tab" aria-selected="true">기존 사용자 로그인</button>
-            <button id="numberOneAuthRegisterTab" class="number-one-auth-tab" type="button" role="tab" aria-selected="false">신규 ID 발급</button>
-        </div>
-
-        <div id="numberOneLoginPanel" class="number-one-auth-panel" hidden>
-            <div class="form-group">
-                <label for="numberOneLoginUserId">사용자ID</label>
-                <input id="numberOneLoginUserId" class="number-one-user-id-input" type="text" maxlength="9" autocomplete="username" autocapitalize="characters" placeholder="NO-ABC123">
-            </div>
-            <div class="form-group">
-                <label for="numberOneLoginPersonalPin">개인 PIN 6자리</label>
-                <input id="numberOneLoginPersonalPin" class="number-one-pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password" placeholder="••••••">
-            </div>
-            <button id="numberOneLoginSubmitBtn" class="number-one-auth-submit" type="button">로그인</button>
-        </div>
-
-        <div id="numberOneRegisterPanel" class="number-one-auth-panel" hidden>
-            <div class="form-group">
-                <label for="numberOneRegisterPersonalPin">새 개인 PIN 6자리</label>
-                <input id="numberOneRegisterPersonalPin" class="number-one-pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password" placeholder="••••••">
-            </div>
-            <div class="form-group">
-                <label for="numberOneRegisterPersonalPinConfirm">개인 PIN 확인</label>
-                <input id="numberOneRegisterPersonalPinConfirm" class="number-one-pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password" placeholder="••••••">
-            </div>
-            <button id="numberOneRegisterSubmitBtn" class="number-one-auth-submit" type="button">신규 사용자ID 발급</button>
-        </div>
-
-        <div id="numberOneIssuedPanel" class="number-one-issued-panel" hidden>
-            <div class="number-one-issued-label">신규 사용자ID</div>
-            <button id="numberOneIssuedUserId" class="number-one-issued-user-id" type="button">NO-000000</button>
-            <p>사용자ID와 개인 PIN을 보관하세요.<br>다른 기기에서 같은 기록으로 로그인할 때 필요합니다.</p>
-            <button id="numberOneIssuedCopyBtn" class="number-one-auth-submit" type="button">사용자ID 복사</button>
-            <button id="numberOneIssuedContinueBtn" class="number-one-auth-secondary" type="button">확인하고 시작</button>
-        </div>
-
-        <div id="numberOneAuthError" class="number-one-pin-error" hidden></div>
-        <button id="numberOneAuthCancelBtn" class="number-one-auth-secondary" type="button">취소</button>
-    </div>
-</div>
 
 <div id="commonEditorModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="commonModalTitle">
     <div class="modal-content">
@@ -508,7 +373,6 @@
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"><span id="toastMessage"></span><button id="toastActionBtn" class="toast-action-btn" type="button" hidden></button></div>
-<script src="script.js?v=20260716-52"></script>
-<script src="number-one.js?v=20260716-52"></script>
+<script defer src="script.js?v=20260716-61"></script>
 </body>
 </html>

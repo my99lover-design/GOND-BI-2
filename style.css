@@ -556,7 +556,7 @@ button.is-processing::after { content:""; display:inline-block; width:.75em; hei
   background:var(--card-bg);
   box-shadow:0 4px 12px rgba(0,0,0,.06);
 }
-.acceptance-counter[hidden],body.number-one-screen-active .acceptance-counter { display:none!important; }
+.acceptance-counter[hidden] { display:none!important; }
 .acceptance-counter-head {
   display:flex;
   align-items:center;
@@ -917,7 +917,7 @@ button:disabled { filter:saturate(.72); }
   padding-top:14px;
   border-top:2px solid color-mix(in srgb,var(--border) 82%,var(--primary) 18%);
 }
-.home-support-section[hidden],body.number-one-screen-active .home-support-section { display:none!important; }
+.home-support-section[hidden] { display:none!important; }
 .home-support-section .admin-bottom-actions { margin-top:0; }
 .home-support-section .acceptance-counter { margin-top:10px; }
 .acceptance-counter-head { justify-content:flex-start; text-align:left; }
@@ -1426,3 +1426,15 @@ button:disabled { filter:saturate(.72); }
   .acceptance-available-values > span { font-size:.65rem; }
   .acceptance-available-values b { font-size:.82rem; }
 }
+
+/* 넘버원 전용 제거 후 하단 버튼 배치 */
+.admin-bottom-actions #historyBtn { grid-column:1 / -1; grid-row:1; }
+.admin-bottom-actions #adminBtn { grid-column:1 / -1; grid-row:2; }
+#titleMain { -webkit-user-select:none; user-select:none; touch-action:manipulation; }
+
+.gps-save-section { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
+.gps-save-section[hidden] { display:none!important; }
+.gps-save-btn { flex:1 1 auto; min-height:44px; padding:11px; border:1px solid rgba(59,130,246,.4); border-radius:13px; background:linear-gradient(135deg,rgba(59,130,246,.14),rgba(16,185,129,.10)); color:var(--text-main); font-size:.95rem; font-weight:900; cursor:pointer; }
+.gps-save-btn:disabled { opacity:.55; }
+.gps-save-delete-btn { min-height:44px; padding:11px; border:1px solid rgba(239,68,68,.4); border-radius:13px; background:transparent; color:var(--text-main); font-size:.9rem; font-weight:800; cursor:pointer; }
+.gps-save-meta { flex-basis:100%; font-size:.82rem; opacity:.75; }
