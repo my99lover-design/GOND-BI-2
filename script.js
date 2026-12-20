@@ -1,5 +1,5 @@
 "use strict";
-/* 넘버원 김포B 공비 - 안정성·API·캐시 최적화 20260716-51 */
+/* 넘버원 김포B 공비 - 안정성·API·캐시 최적화 20260716-52 */
 const APP_BOOT_STARTED_AT = performance.now();
 const API_URL = "https://script.google.com/macros/s/AKfycbyFbQUILKYrMZEfGl8tXPHThYEK1ncyU0JV36Dbfiqi5cdFRKY06PQUS4IwHDDLW8boIA/exec";
 const LOCATIONS_URL = "./locations.json";
@@ -1996,7 +1996,7 @@ function initializeAdminSecretGesture() {
     let triggered = false;
     const cancel = () => { window.clearTimeout(timer); timer = 0; };
     const start = event => {
-        if (state.view !== "regions" || document.body.classList.contains("number-one-screen-active")) return;
+        if (document.body.classList.contains("number-one-screen-active")) return;
         triggered = false;
         cancel();
         timer = window.setTimeout(() => {
@@ -2008,8 +2008,17 @@ function initializeAdminSecretGesture() {
     target.addEventListener("pointerdown", start);
     ["pointerup", "pointercancel", "pointerleave"].forEach(name => target.addEventListener(name, cancel));
     target.addEventListener("contextmenu", event => {
-        if (timer || triggered) event.preventDefault();
-        cancel();
+        // Android long-press fires contextmenu (~500ms) before the 850ms timer.
+        // Treat it as the long-press signal instead of cancelling the gesture.
+        if (timer) {
+            event.preventDefault();
+            cancel();
+            triggered = true;
+            navigator.vibrate?.(35);
+            openAdminModal();
+        } else if (triggered) {
+            event.preventDefault();
+        }
     });
 }
 function openAdminModal() {
@@ -4641,7 +4650,7 @@ const DIAGNOSTIC_CACHE_NAMES = Object.freeze({
 });
 
 const DIAGNOSTIC_APP_SHELL = Object.freeze([
-    "./", "./index.html", "./style.css?v=20260716-51", "./number-one.css?v=20260716-51", "./script.js?v=20260716-51", "./number-one.js?v=20260716-51", "./manifest.json",
+    "./", "./index.html", "./style.css?v=20260716-52", "./number-one.css?v=20260716-52", "./script.js?v=20260716-52", "./number-one.js?v=20260716-52", "./manifest.json",
     "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png"
 ]);
 const DIAGNOSTIC_GATE_IMAGES = Object.freeze([
@@ -4824,7 +4833,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 /* ========================= 성능 판정 현실화 v24 ========================= */
-const FINAL_BUILD_INFO = Object.freeze({ fileVersion: "20260716-51", serviceWorkerVersion: "v76" });
+const FINAL_BUILD_INFO = Object.freeze({ fileVersion: "20260716-52", serviceWorkerVersion: "v77" });
 const SAFE_MODE_BUILD_KEY = "gimpoB_safe_mode_build_v1";
 (function clearStaleSafeModeAfterBuildUpdate() {
     try {
@@ -5205,8 +5214,8 @@ collectDiagnostics = async function collectDiagnosticsV23() {
 
 /* ========================= v25 전체 UI 정합성 최적화 ========================= */
 const V25_UI_CONFIG = Object.freeze({
-    fileVersion: "20260716-51",
-    serviceWorkerVersion: "v76",
+    fileVersion: "20260716-52",
+    serviceWorkerVersion: "v77",
     statusTimestampMaxAge: 10 * 60 * 1000,
     minimumBusyMs: 450
 });
@@ -5504,7 +5513,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateAdminMenuIssueIndicators();
 }, { once:true });
 
-/* ========================= 관리자·수정기록 지연 로딩 v20260716-51 ========================= */
+/* ========================= 관리자·수정기록 지연 로딩 v20260716-52 ========================= */
 const ADMIN_LAZY_CACHE_KEY_V49 = "gimpoB_admin_lazy_cache_v1";
 const ADMIN_LAZY_CACHE_MAX_AGE_V49 = 5 * 60 * 1000;
 const HISTORY_INITIAL_RENDER_COUNT_V49 = 30;
